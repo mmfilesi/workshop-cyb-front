@@ -1,0 +1,30 @@
+<form>
+  <div>
+    <label for="user">User:</label>
+    <input id="user" type="email" [formField]="loginForm.user" />
+    @if (loginForm.user().invalid() && loginForm.user().touched()) {
+      @for (error of loginForm.user().errors(); track error) {
+        <span>{{ error.message }}</span>
+      }
+    }
+  </div>
+
+  <div>
+    <label for="password">Password:</label>
+    <input id="password" type="password" [formField]="loginForm.password" />
+    @if (loginForm.password().invalid() && loginForm.password().touched()) {
+      @for (error of loginForm.password().errors(); track error) {
+        <span>{{ error.message }}</span>
+      }
+    }
+  </div>
+
+  <div>
+    <label for="remember">
+      <input id="remember" type="checkbox" [formField]="loginForm.remember" />
+      Remember me
+    </label>
+  </div>
+
+  <button type="button" (click)="doLogin()">Login</button>
+</form>
