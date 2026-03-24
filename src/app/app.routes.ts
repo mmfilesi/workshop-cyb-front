@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { authGuard } from './core/guards/auth.guard';
 
 export const routes: Routes = [
   {
@@ -12,6 +13,7 @@ export const routes: Routes = [
   {
     path: 'protected',
     loadComponent: () => import('./features/protected/protected').then((m) => m.Protected),
+    canActivate: [authGuard], // <---- Nuestro super guard
   },
   {
     path: '',
