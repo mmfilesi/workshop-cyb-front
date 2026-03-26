@@ -1,4 +1,5 @@
 import { Component, inject, signal } from '@angular/core';
+import { HttpClient } from '@angular/common/http';
 import { FormsModule, ReactiveFormsModule } from '@angular/forms';
 import { form, required, FormField } from '@angular/forms/signals';
 import { Router } from '@angular/router';
@@ -14,6 +15,7 @@ import { IntUser } from '../../core/models/auth.model';
 export class Login {
   private authStore = inject(AuthStore);
   private router = inject(Router);
+  private http = inject(HttpClient);
 
   loginModel = signal({ user: '', password: '', remember: false });
 
@@ -33,7 +35,9 @@ export class Login {
       username: this.loginForm.user().value(),
     };
 
-    /* Aquí haremos más adelante una llamada a back */
+    this.http.get('http://127.0.0.1:8000/holi').subscribe((data: any) => {
+      console.log('datos recibidos desde back', data);
+    });
 
     this.authStore.setAuthentication({
       token: 'dummy-token',
